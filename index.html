@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>NexChat — Messages, made simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <main id="authView" class="auth-wrap">
+    <section class="auth-art">
+      <div class="brand"><span class="brand-mark">N</span><span>NexChat</span></div>
+      <div class="art-copy">
+        <span class="eyebrow">A calmer place to connect</span>
+        <h1>Good conversations<br><em>start here.</em></h1>
+        <p>Find people by username and keep every conversation in one simple space.</p>
+        <div class="art-orbit"><span>✦</span><span>•••</span><span>↗</span></div>
+      </div>
+      <div class="art-foot">PRIVATE BY DESIGN · BUILT FOR CONVERSATION</div>
+    </section>
+    <section class="auth-panel">
+      <div class="mobile-brand brand"><span class="brand-mark">N</span><span>NexChat</span></div>
+      <div class="auth-card">
+        <div class="auth-heading">
+          <span class="eyebrow" id="authEyebrow">WELCOME TO NEXCHAT</span>
+          <h2 id="authTitle">Sign in</h2>
+          <p id="authSubtitle">Enter your number and password to continue.</p>
+        </div>
+        <form id="authForm">
+          <div id="usernameField" class="field hidden">
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" placeholder="e.g. alex_24" minlength="3" maxlength="24">
+            <small>Use 3–24 letters, numbers or underscores.</small>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+            <small>Include country code, for example +91.</small>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required>
+          </div>
+          <div id="otpField" class="field hidden">
+            <label for="otp">SMS verification code</label>
+            <input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter the code sent to your phone">
+          </div>
+          <button id="authSubmit" class="primary-btn" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div id="authMessage" class="notice" role="status" aria-live="polite"></div>
+        <p class="switch-copy" id="switchCopy">New to NexChat? <button id="switchMode" class="text-btn" type="button">Create an account</button></p>
+        <p class="fine-print">Never share your password or SMS verification code with anyone.</p>
+      </div>
+    </section>
+  </main>
+
+  <main id="chatView" class="chat-app hidden">
+    <aside class="sidebar">
+      <header class="side-header">
+        <div class="brand"><span class="brand-mark">N</span><span>NexChat</span></div>
+        <button id="logoutBtn" class="icon-btn" title="Log out" aria-label="Log out">↗</button>
+      </header>
+      <section class="profile-strip">
+        <div class="avatar self-avatar" id="myAvatar">N</div>
+        <div class="profile-meta"><strong id="myName">Your profile</strong><span id="myHandle">@username</span></div>
+        <span class="online-dot"></span>
+      </section>
+      <div class="sidebar-title"><span>PEOPLE</span><span class="tiny-label">SEARCH BY USERNAME</span></div>
+      <div class="search-box"><span>⌕</span><input id="userSearch" placeholder="Find someone..." autocomplete="off"></div>
+      <div id="peopleList" class="people-list">
+        <div class="empty-hint">Search for a username to find people.</div>
+      </div>
+      <footer class="side-footer"><span class="secure-dot"></span> Your phone number is not shown in search.</footer>
+    </aside>
+
+    <section class="conversation">
+      <div id="welcomePane" class="welcome-pane">
+        <div class="welcome-symbol">✳</div>
+        <span class="eyebrow">YOUR SPACE TO CONNECT</span>
+        <h2>Make room for<br><em>good conversations.</em></h2>
+        <p>Search for a username on the left to start a chat.</p>
+      </div>
+      <div id="activeChat" class="active-chat hidden">
+        <header class="chat-header">
+          <button id="backBtn" class="icon-btn back-btn" aria-label="Back to people">←</button>
+          <div class="avatar" id="chatAvatar">A</div>
+          <div class="chat-person"><strong id="chatName">Person</strong><span id="chatHandle">@person</span></div>
+          <span class="chat-secure">● PRIVATE CHAT</span>
+        </header>
+        <div id="messageList" class="message-list">
+          <div class="chat-start">This is the beginning of your conversation.</div>
+        </div>
+        <form id="messageForm" class="composer">
+          <input id="messageInput" maxlength="4000" placeholder="Write a message..." autocomplete="off" required>
+          <button class="send-btn" type="submit" aria-label="Send message">➤</button>
+        </form>
+        <div class="composer-note">Be kind. Never share passwords or verification codes.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
